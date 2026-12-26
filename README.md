@@ -15,6 +15,7 @@ Un launcher minimalista para proyectores HY300 con Android 11: ocho botones, sin
 - **Todas las apps** en iconos o en lista, en el orden que quieras. Puedes ocultar las que no uses.
 - **Diseño:** siete temas, color de selección y fondo propio. La foto se envía desde el navegador del celular, por Wi-Fi.
 - **Brillo por app.** Oscurece la imagen por software; no cambia la potencia de la lámpara.
+- **Estado del equipo:** widget flotante opcional con temperatura del procesador, uso de CPU y memoria y tiempo encendido, y aviso si se calienta. La lámpara no tiene sensor en el equipo probado, así que su temperatura no se mide.
 - **Ligero:** menos de 100 KB, sin dependencias, sin anuncios y sin recopilar datos.
 
 ## Compatibilidad
@@ -63,7 +64,7 @@ El paquete se llama `com.android.launcher.hy300` a propósito: este firmware cie
 
 ## English
 
-A minimalist, ad-free launcher for HY300 projectors on Android 11: eight configurable buttons and a side menu that opens over any app with the ☰ key (apps, dimming, warm tone, volume, connectivity). Themes, custom wallpaper sent from your phone's browser, under 100 KB, no tracking. The interface is in Spanish only for now; translations are welcome.
+A minimalist, ad-free launcher for HY300 projectors on Android 11: eight configurable buttons and a side menu that opens over any app with the ☰ key (apps, dimming, warm tone, volume, connectivity), plus an optional floating widget with CPU temperature and usage. Themes, custom wallpaper sent from your phone's browser, under 100 KB, no tracking. The interface is in Spanish only for now; translations are welcome.
 
 **Experimental, not production-ready.** Try the [simulated browser demo](https://yenhur.github.io/hy300-inicio/). **Tested on a single unit** (Rockchip RK3326, 1 GB RAM, ChipTrip firmware). Many different projectors are sold as "HY300"; vendor shortcuts may not work on yours.
 

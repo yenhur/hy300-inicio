@@ -28,7 +28,7 @@ final class Panel extends LinearLayout {
     private void armar() {
         setBackgroundColor(U.fondo); riel.setBackgroundColor(U.capa); riel.removeAllViews();
         if (boton >= 0) sec("esta", "Botón " + (boton + 1)); else if (icono != null || app != null) sec("esta", "Esta app");
-        sec("apps", "Apps"); sec("conexion", "Conexión"); sec("proyector", "Proyector"); sec("diseno", "Diseño"); sec("general", "General");
+        sec("apps", "Apps"); sec("conexion", "Conexión"); sec("proyector", "Proyector"); sec("estado", "Estado"); sec("diseno", "Diseño"); sec("general", "General");
     }
     private void sec(String k, String n) {
         FrameLayout f = U.foco(new FrameLayout(getContext()), 0, () -> { ir(k); primero(); }); f.setTag(k); f.setTag(R.id.riel, k); f.setPadding(U.u(14), U.u(15), U.u(6), U.u(15)); f.addView(U.t(getContext(), n, 24, U.suave));
@@ -43,7 +43,7 @@ final class Panel extends LinearLayout {
         quieto = true; // al vaciar la lista el foco pasa un instante por el riel: no debe cambiar de seccion
         for (int i = 0; i < riel.getChildCount(); i++) { FrameLayout f = (FrameLayout) riel.getChildAt(i); ((TextView) f.getChildAt(0)).setTextColor(U.color(f.getTag().equals(sec) ? U.texto : U.suave)); }
         ops.removeAllViews(); rollo.scrollTo(0, 0);
-        switch (sec) { case "esta": esta(); break; case "apps": apps(); break; case "conexion": conexion(); break; case "proyector": proyector(); break; case "diseno": diseno(); break; default: general(); }
+        switch (sec) { case "esta": esta(); break; case "apps": apps(); break; case "conexion": conexion(); break; case "proyector": proyector(); break; case "estado": estado(); break; case "diseno": diseno(); break; default: general(); }
         if (foco >= 0) { View v = ops.getChildAt(Math.min(foco, ops.getChildCount() - 1)); if (v != null && v.isFocusable()) v.requestFocus(); else primero(); }
         quieto = false;
     }
@@ -110,6 +110,22 @@ final class Panel extends LinearLayout {
         op("Enderezar, enfocar y posición", null, () -> lanzar(new Intent().setClassName("com.cptp.console", "com.cptp.console.MainActivity"))); op("Sonido", null, () -> lanzar(new Intent().setClassName(FAB, "com.chiptrip.settings.home.SettingsActivity")));
         if (Servicio.yo == null) nota("El brillo y el tono necesitan el servicio de accesibilidad «Inicio».");
     }
+    private final List<TextView> datos = new ArrayList<>();
+    private void dato(String n) { LinearLayout l = U.op(getContext(), null, n, "", () -> {}); l.setFocusable(false); l.setClickable(false); ops.addView(l, U.lp(-1, -2, 0)); datos.add((TextView) l.getChildAt(1)); }
+    private final Runnable vivo = new Runnable() { public void run() {
+        if (!sec.equals("estado") || !isAttachedToWindow() || datos.size() < 5) return; Context c = getContext(); Salud.leer(c);
+        String[] v = {Salud.temp() + (Salud.grados < 0 ? "" : ", " + Salud.nivel().toLowerCase()), Salud.pct(Salud.cpu), Salud.pct(Salud.ram), Salud.tiempo(Salud.encendido()), Salud.tiempo(D.n(c, "minutos", 0))};
+        for (int i = 0; i < 5; i++) datos.get(i).setText(v[i]); postDelayed(this, 2000); } };
+    private void estado() {
+        Context c = getContext(); final int l = D.n(c, "widgetLugar", 0); final boolean w = D.n(c, "widget", 0) == 1, m = D.n(c, "widgetMas", 0) == 1, a = D.n(c, "avisoCalor", 1) == 1; datos.clear();
+        cambia("Mostrar widget", si(w), () -> { D.n(c, "widget", w ? 0 : 1, true); widget(); });
+        if (w) { cambia("Posición", Servicio.LUGAR[l], () -> { D.n(c, "widgetLugar", (l + 1) % 4, true); widget(); }); cambia("Contenido", m ? "Completo" : "Breve", () -> { D.n(c, "widgetMas", m ? 0 : 1, true); widget(); }); }
+        cambia("Avisar si se calienta", si(a), () -> D.n(c, "avisoCalor", a ? 0 : 1, true));
+        dato("Procesador"); dato("Uso de CPU"); dato("Memoria usada"); dato("Encendido hace"); dato("Uso acumulado");
+        nota("La lámpara no tiene sensor: lo que más la cuida es apagarla cuando no la uses y no tapar las rejillas. El uso acumulado cuenta desde esta versión.");
+        removeCallbacks(vivo); post(vivo);
+    }
+    private void widget() { if (Servicio.yo != null) Servicio.yo.widget(); else U.avisar(getContext(), "El servicio se está iniciando, espera unos segundos"); }
     /** Cambios con vista previa en vivo: el inicio se repinta detras del menu. */
     private void diseno() {
         Context c = getContext(); int t = Math.min(D.n(c, "tema", D.n(c, "dia", 0)), U.TEMAS.length - 1), s = D.n(c, "sel", 0), f = D.n(c, "fondo", 0);
