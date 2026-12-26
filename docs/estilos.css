@@ -82,6 +82,11 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .malla circle{fill:var(--fondo);stroke:var(--texto);stroke-width:3;cursor:pointer}.malla circle.on{fill:var(--luz);r:17px}
 #esquinas .pie{position:absolute;left:64px;right:64px;bottom:40px;display:flex;justify-content:space-between;align-items:center}
 
+/* Widget de estado: no recibe foco ni toques */
+#widget{position:absolute;padding:4px 14px;border-radius:10px;background:#101818c8;color:#f4f7f6;font-size:20px;line-height:1.3;white-space:pre;font-variant-numeric:tabular-nums;pointer-events:none}
+#widget.alta{color:#ffd27a}
+#widget.l0,#widget.l2{right:64px}#widget.l1,#widget.l3{left:64px}#widget.l0,#widget.l1{bottom:9px}#widget.l2,#widget.l3{top:9px}
+
 .filtro{position:absolute;inset:0;pointer-events:none}
 #calido{background:#ff7a1a;mix-blend-mode:multiply;opacity:0}#sombra{background:#000;opacity:0}
 #aviso{position:absolute;left:64px;top:36px;padding:14px 22px;border-radius:10px;background:var(--luz);color:var(--sobre);opacity:0;transition:opacity .2s;pointer-events:none}

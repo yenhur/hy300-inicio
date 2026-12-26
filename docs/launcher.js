@@ -29,7 +29,7 @@ const cosa = k => APPS[k] || FUNC[k];
 const REDES = ['Casa','Invitados','Vecino'], BTS = ['Control remoto','Parlante','Audífonos'];
 const FIJO = {brillo:100, calido:0, volumen:40, tema:'noche', apagado:0, pc:false, propio:{}, fijas:{termux:true}, esq:[[0,0],[0,0],[0,0],[0,0]],
   botones:['youtube','netflix','archivos','chrome','hdmi','termux','*todas','*proyector'], orden:Object.keys(APPS), ordenar:'mio', modo:'iconos', ocultas:{},
-  wifi:true, red:'Casa', bt:true, btcon:{'Control remoto':true}, zona:false, espejo:true, dns:true, protector:false, h24:true};
+  wifi:true, red:'Casa', bt:true, btcon:{'Control remoto':true}, zona:false, espejo:true, dns:true, protector:false, h24:true, widget:true, wlugar:0, wmas:false, wcalor:true};
 let G; try { G = Object.assign(structuredClone(FIJO), JSON.parse(localStorage.hy300v2 || '{}')); } catch { G = structuredClone(FIJO); }
 const S = {vista:'inicio', abiertas:[], huecos:[], activo:0, ancho:50, panel:null, sub:null, ctx:null, esquina:0, boton:0, item:'youtube', eligiendo:null, moviendo:null};
 const guardar = () => { try { localStorage.hy300v2 = JSON.stringify(G); } catch {} };
@@ -43,7 +43,7 @@ function pintar(foco) {
   $('#pantalla').dataset.tema = G.tema;
   for (const v of ['inicio','todas','apps','esquinas']) $('#' + v).hidden = S.vista !== v;
   ({inicio:pInicio, todas:pTodas, apps:pApps, esquinas:pEsquinas})[S.vista]();
-  pPanel(); luz(); guardar();
+  pPanel(); luz(); widget(); guardar();
   const capa = S.panel ? $('#panel') : $('#' + S.vista);
   const e = capa.querySelector('[data-k="' + antes + '"]') || capa.querySelector('#riel .on') || capa.querySelector('.item') || capa.querySelector('.f');
   e?.focus({preventScroll:true}); if (e?.classList.contains('item')) e.scrollIntoView({block:'nearest'});
@@ -88,7 +88,7 @@ const barra = (k, t, v, min) => '<button class="f op control" role="slider" aria
 const si = v => v ? 'Sí' : 'No';
 function secciones() {
   const c = S.ctx, n = c && (c.tipo === 'boton' ? 'Botón ' + (c.i + 1) : c.tipo === 'icono' ? 'Esta app' : S.huecos.length ? 'Esta app' : null);
-  return [n && ['esta', n], ['apps','Apps'], ['conexion','Conexión'], ['proyector','Proyector'], ['general','General']].filter(Boolean);
+  return [n && ['esta', n], ['apps','Apps'], ['conexion','Conexión'], ['proyector','Proyector'], ['estado','Estado'], ['general','General']].filter(Boolean);
 }
 function pPanel() {
   const p = $('#panel'); p.hidden = !S.panel; if (!S.panel) return;
@@ -124,11 +124,29 @@ function pOps() {
       '<p class="nota">Deja cerrada la conexión con el PC cuando no la uses: abierta, cualquiera en tu Wi-Fi podría entrar.</p>';
   } else if (S.panel === 'proyector') {
     h = barra('brillo','Brillo de imagen', G.brillo, 5) + barra('calido','Tono cálido', G.calido, 0) + barra('volumen','Volumen', G.volumen, 0) + op('esq','esquinas','Enderezar imagen') + op('enfoque','aviso:Aquí se abriría el enfoque del fabricante','Enfoque') + op('giro','aviso:Aquí se elegiría frontal, trasera o techo','Posición del proyector') + op('sonido','aviso:Se abriría Sonido del fabricante','Sonido');
+  } else if (S.panel === 'estado') {
+    h = bot('widget','Mostrar widget') + (G.widget ? op('wlugar','wlugar','Posición', LUGAR[G.wlugar]) + op('wmas','conmutar:wmas','Contenido', G.wmas ? 'Completo' : 'Breve') : '') + bot('wcalor','Avisar si se calienta') +
+      [['temp','Procesador'],['cpu','Uso de CPU'],['ram','Memoria usada'],['enc','Encendido hace']].map(([k,t]) => '<p class="op"><span>' + t + '</span><span class="suave" data-v="' + k + '"></span></p>').join('') +
+      '<p class="nota">En esta demo los datos son simulados. En la app salen del procesador; la lámpara no tiene sensor.</p>';
   } else {
     h = op('tema','tema','Aspecto', G.tema === 'noche' ? 'Noche' : 'Día') + op('h24','conmutar:h24','Reloj', G.h24 ? '24 horas' : '12 horas') + op('apagado','apagado','Apagar solo', G.apagado ? 'En ' + G.apagado + ' min' : 'No') + bot('protector','Protector de pantalla') +
       op('ocultas','mostrar','Mostrar apps ocultas', Object.values(G.ocultas).filter(Boolean).length) + op('restaurar','restaurar','Restaurar botones') + op('idioma','aviso:Se abriría Idioma del fabricante','Idioma y teclado') + op('fecha','aviso:Se abriría Tiempo del fabricante','Fecha y hora') + op('acerca','aviso:Se abriría Acerca de del fabricante','Acerca de') + op('fab','aviso:Se abriría la vista del botón de los dos cuadros','Ajustes del fabricante');
   }
-  $('#ops').innerHTML = h;
+  $('#ops').innerHTML = h; vivo();
+}
+/* Estado del equipo: valores inventados que suben un poco con las apps abiertas */
+const LUGAR = ['Abajo derecha','Abajo izquierda','Arriba derecha','Arriba izquierda'], T0 = Date.now(), Q = {temp:67, cpu:12, ram:56};
+const alta = () => Q.temp >= 85;
+function latido() {
+  const n = S.abiertas.length, ir = (k, meta, r) => { Q[k] = Math.round(Q[k] + (meta - Q[k]) * .3 + (Math.random() - .5) * r); };
+  ir('cpu', S.vista === 'apps' ? 42 : 12, 12); ir('temp', S.vista === 'apps' ? 77 : 67, 3); Q.cpu = Math.max(3, Q.cpu); Q.ram = Math.min(88, 56 + n * 5);
+  widget(); vivo();
+}
+const encendido = () => { const m = 80 + Math.floor((Date.now() - T0) / 60000); return Math.floor(m / 60) + ' h ' + m % 60 + ' min'; };
+function vivo() { const v = {temp:Q.temp + ' °C, ' + (alta() ? 'alta' : 'normal'), cpu:Q.cpu + ' %', ram:Q.ram + ' %', enc:encendido()}; for (const e of document.querySelectorAll('[data-v]')) e.textContent = v[e.dataset.v]; }
+function widget() {
+  const w = $('#widget'); w.hidden = !G.widget; w.className = 'l' + G.wlugar + (alta() ? ' alta' : '');
+  w.textContent = [Q.temp + ' °C' + (alta() ? ' alta' : ''), 'CPU ' + Q.cpu + ' %', ...(G.wmas ? ['RAM ' + Q.ram + ' %', encendido()] : [])].join('   ');
 }
 /* Esquinas: orden sup-izq, sup-der, inf-der, inf-izq */
 const BASE = [[0,0],[700,0],[700,394],[0,394]], NOM = ['superior izquierda','superior derecha','inferior derecha','inferior izquierda'];
@@ -177,6 +195,7 @@ const HACER = {
   esquina(i) { S.esquina = +i; pintar('reset'); },
   reset() { G.esq = structuredClone(FIJO.esq); pintar(); avisar('Corrección quitada'); },
   tema() { G.tema = G.tema === 'noche' ? 'dia' : 'noche'; pintar(); },
+  wlugar() { G.wlugar = (G.wlugar + 1) % 4; pintar(); },
   apagado() { G.apagado = {0:30, 30:60, 60:90, 90:0}[G.apagado]; pintar(); },
 };
 const hacer = s => { const n = s.indexOf(':'); HACER[n < 0 ? s : s.slice(0, n)](n < 0 ? undefined : s.slice(n + 1)); };
@@ -244,5 +263,5 @@ document.addEventListener('focusin', e => {
 });
 $('#todas').addEventListener('wheel', e => { $('#rejilla').scrollTop += e.deltaY; });
 function escalar() { const m = $('#marco'), k = Math.min(m.clientWidth/1280, m.clientHeight/720); $('#pantalla').style.transform = 'scale(' + k + ') translate(-50%,-50%)'; }
-addEventListener('resize', escalar); setInterval(reloj, 5000);
+addEventListener('resize', escalar); setInterval(reloj, 5000); setInterval(latido, 3000);
 escalar(); pintar('b0');
