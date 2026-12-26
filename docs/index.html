@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuesta de launcher para HY300</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<main id="marco"><div id="pantalla" data-tema="noche">
+  <section id="inicio" class="vista"></section>
+  <section id="todas" class="vista" hidden></section>
+  <section id="apps" class="vista" hidden></section>
+  <section id="esquinas" class="vista" hidden></section>
+  <aside id="panel" hidden aria-label="Menú lateral"></aside>
+  <div id="aviso" role="status"></div>
+  <div id="calido" class="filtro"></div><div id="sombra" class="filtro"></div>
+</div></main>
+<footer>
+  <button data-tecla="Home">Inicio <kbd>H</kbd></button>
+  <button data-tecla="Menu">Menú <kbd>M</kbd></button>
+  <button data-tecla="Escape">Atrás <kbd>Esc</kbd></button>
+  <span>Flechas para moverte, <kbd>Enter</kbd> para elegir. También con el ratón (clic derecho = menú). Las apps son simuladas.</span>
+</footer>
+<script src="launcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+app/salida/
+*.apk
+*.idsig
+*.p12
+*.jks
+inicio-anterior.txt
