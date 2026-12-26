@@ -2,7 +2,9 @@
 
 Un launcher minimalista para proyectores HY300 con Android 11: ocho botones, sin anuncios, y un menú lateral que se abre con ☰ encima de cualquier app.
 
-*[English below](#english)*
+**[Probar la demo en el navegador](https://yenhur.github.io/hy300-inicio/)** · *[English below](#english)*
+
+> **Proyecto experimental.** No está listo para uso en producción: solo se ha probado en un equipo y puede fallar en otros. La demo es una simulación y no controla ningún proyector.
 
 ![Pantalla de inicio](docs/img/inicio.png)
 
@@ -46,7 +48,7 @@ Conviene saberlo antes de instalar:
 
 ## Demo
 
-La carpeta `docs` tiene la maqueta interactiva con la que se diseñó: abre `docs/index.html`. Es una simulación e incluye ideas que la app no tiene, como dos apps a la vez.
+La [demo en línea](https://yenhur.github.io/hy300-inicio/) (carpeta `docs`) es la maqueta interactiva con la que se diseñó. Es una simulación: incluye ideas que la app no tiene, como dos apps a la vez, y le faltan otras que sí tiene, como la sección Diseño.
 
 ## Compilar
 
@@ -63,7 +65,7 @@ El paquete se llama `com.android.launcher.hy300` a propósito: este firmware cie
 
 A minimalist, ad-free launcher for HY300 projectors on Android 11: eight configurable buttons and a side menu that opens over any app with the ☰ key (apps, dimming, warm tone, volume, connectivity). Themes, custom wallpaper sent from your phone's browser, under 100 KB, no tracking. The interface is in Spanish only for now; translations are welcome.
 
-**Tested on a single unit** (Rockchip RK3326, 1 GB RAM, ChipTrip firmware). Many different projectors are sold as "HY300"; vendor shortcuts may not work on yours.
+**Experimental, not production-ready.** Try the [simulated browser demo](https://yenhur.github.io/hy300-inicio/). **Tested on a single unit** (Rockchip RK3326, 1 GB RAM, ChipTrip firmware). Many different projectors are sold as "HY300"; vendor shortcuts may not work on yours.
 
 Install: download `inicio.apk` and `instalar.ps1` from [Releases](https://github.com/yenhur/hy300-inicio/releases/latest) into the same folder, then run `powershell -ExecutionPolicy Bypass -File .\instalar.ps1 -Ip PROJECTOR_IP`. The stock launcher stays installed; `desinstalar.ps1` reverts to it.
 
