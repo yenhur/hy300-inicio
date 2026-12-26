@@ -6,7 +6,7 @@ Un launcher minimalista para proyectores HY300 con Android 11: ocho botones, sin
 
 > **Proyecto experimental.** No está listo para uso en producción: solo se ha probado en un equipo y puede fallar en otros. La demo es una simulación y no controla ningún proyector.
 
-![Pantalla de inicio](docs/img/inicio.png)
+![Pantalla de inicio con el widget de estado abajo a la derecha](docs/img/inicio.png)
 
 ## Qué hace
 
