@@ -71,6 +71,8 @@ Install: download `inicio.apk` and `instalar.ps1` from [Releases](https://github
 
 Before installing, note that it enables its own accessibility service (it does not read screen content), stops a vendor watchdog that disables third-party accessibility services, and can optionally open ADB over Wi-Fi, which has **no authentication on the tested firmware**: close it when done.
 
----
+## Créditos
 
-Licencia [MIT](LICENSE). Hecho con ayuda de Claude Code. Proyecto independiente, sin relación con los fabricantes del HY300 ni con las marcas mencionadas.
+Creado por [yenhur](https://github.com/yenhur) y desarrollado con ayuda de Claude Code, de Anthropic. *Created by yenhur, developed with the help of Anthropic's Claude Code.*
+
+Licencia [MIT](LICENSE). Proyecto independiente, sin relación con los fabricantes del HY300 ni con las marcas mencionadas.
